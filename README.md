@@ -10,19 +10,29 @@ As a test, I timed Venus' orbital period with a stopwatch. Venus' orbital period
 
 ## Running it
 
-You need [Rust](https://rustup.rs).
+You need [Rust](https://rustup.rs) and your system's build tools:
+
+- **Windows:** Visual Studio C++ Build Tools (the Rust installer offers to install them)
+- **macOS:** `xcode-select --install`
+- **Debian/Ubuntu:** `sudo apt install build-essential`
+
+Then run:
 
 ```bash
 cargo run --release
 ```
 
-On Linux you may need these packages first:
+If the window doesn't open on Linux, install these libraries for your display system:
 
 ```bash
-sudo apt install libxkbcommon-dev libwayland-cursor0 libwayland-dev
+# Wayland
+sudo apt install libwayland-client0 libwayland-cursor0 libxkbcommon0
+
+# X11
+sudo apt install libx11-6 libxcursor1
 ```
 
-Tested on Linux with stable Rust 1.98.1.
+Tested on Linux (x86-64 and ARM64) with stable Rust 1.98.1.
 
 ## Controls
 
